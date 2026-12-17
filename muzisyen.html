@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IZTRACK - İzmir Metro Radyo · Müzisyen Başvurusu</title>
+  <style>
+    :root {
+      --bg: #090f0e;
+      --surface: #101a18;
+      --surface-2: #162421;
+      --border: rgba(16, 185, 129, 0.25);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #f3f7f6;
+      --muted: #9eb3ae;
+      --accent: #10b981;
+      --accent-bright: #34d399;
+      --accent-dark: #047857;
+      --accent-glow: rgba(16, 185, 129, 0.24);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 45%),
+                        linear-gradient(180deg, #0d1917 0%, #090f0e 50%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 19, 17, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #052e22;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .back-link {
+      color: var(--accent-bright);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .studio-banner {
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.16), rgba(16, 26, 24, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #dcfce7;
+    }
+
+    .studio-banner strong {
+      color: var(--accent-bright);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-col {
+      order: 1;
+      min-width: 0;
+    }
+
+    .preview-col {
+      order: 2;
+      min-width: 0;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .form-col {
+        order: 1;
+      }
+
+      .preview-col {
+        order: 2;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card.accent {
+      border-color: var(--border);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .card {
+        padding: 15px;
+        border-radius: 14px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      background: #0b1311;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #04281d;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-bright);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-remove {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    .file-meta {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .preview-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 360px;
+      border-radius: 14px;
+      border: 1px dashed rgba(52, 211, 153, 0.35);
+      background: #0b1412;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .preview-artist {
+      margin: 4px 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .preview-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--accent-bright);
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .info-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .info-box strong {
+      color: var(--accent-bright);
+    }
+
+    .submitted-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .submitted-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      left: 16px;
+      bottom: 16px;
+      max-width: 400px;
+      margin: 0 auto;
+      background: #10241f;
+      border: 1px solid var(--accent-bright);
+      color: #ecfdf5;
+      padding: 11px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">MÜZİSYEN</span>
+        <div style="min-width:0;">
+          <div class="brand-title">IZTRACK - İzmir Metro Radyo</div>
+          <div class="brand-sub">İzmir Metro Yerel Yayın Seçkisi & Sanatçı Başvurusu</div>
+        </div>
+      </div>
+      <a class="back-link" href="index.html">← Dinleme Ekranı</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="studio-banner">
+      <strong>Stüdyo Kültürpark</strong> (Kültürpark · Celal Atik Spor Salonu) iş birliği kapsamında seçkiye dahil olan yerel projeler, uygun yayın kuşaklarında değerlendirilir ve stüdyo kayıt imkânından yararlanabilir.
+    </div>
+
+    <div class="layout">
+      <form class="card accent form-col" id="artistForm" onsubmit="submitApplication(event)">
+        <h1 class="card-title">Parça & Sanatçı Bilgileri</h1>
+        <p class="card-desc">
+          IZTRACK - İzmir Metro Radyo yayın kuşaklarında değerlendirilmek üzere parça bilgilerini, şarkı sözlerini ve sahne notlarını gönderebilirsin. Başvurun onaylandığında <strong>Stüdyo Kültürpark</strong> kayıt sürecine de dahil olabilirsin.
+        </p>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="artistName">Sanatçı / Grup Adı</label>
+            <input id="artistName" type="text" placeholder="ör. Femrez" oninput="updatePreview()" required />
+          </div>
+          <div class="field">
+            <label for="trackName">Şarkı Adı</label>
+            <input id="trackName" type="text" placeholder="ör. Yeter Artık Dur" oninput="updatePreview()" required />
+          </div>
+          <div class="field">
+            <label for="genreInput">Tür / Stil</label>
+            <input id="genreInput" type="text" placeholder="ör. Alternatif / Caz / Pop" oninput="updatePreview()" />
+          </div>
+          <div class="field">
+            <label for="slotSelect">Önerilen Yayın Kuşağı</label>
+            <select id="slotSelect" onchange="updatePreview()">
+              <option value="08:00–11:00 · Sabah (Alternatif)">08:00–11:00 · Sabah (Alternatif)</option>
+              <option value="12:00–16:00 · Öğle (Caz)">12:00–16:00 · Öğle (Caz)</option>
+              <option value="17:30–20:30 · Akşam (Pop)">17:30–20:30 · Akşam (Pop)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="mp3FileName">Ses Dosyası Adı (MP3)</label>
+            <input id="mp3FileName" type="text" placeholder="ör. parca.mp3" oninput="updatePreview()" />
+            <input id="mp3Input" type="file" accept="audio/*" style="display:none;" onchange="handleMp3Change(event)" />
+            <div class="picker-row">
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('mp3Input').click()">MP3 Seç</button>
+              <button type="button" class="btn-remove" id="removeMp3Btn" style="display:none;" onclick="clearMp3()">Kaldır</button>
+              <span class="file-meta" id="mp3Meta">Süre bilgisi bekleniyor</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="coverFileName">Kapak Görseli Adı (JPG/PNG)</label>
+            <input id="coverFileName" type="text" placeholder="ör. kapak.jpg" oninput="handleCoverNameInput()" />
+            <input id="coverInput" type="file" accept="image/*" style="display:none;" onchange="handleCoverChange(event)" />
+            <div class="picker-row">
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('coverInput').click()">Kapak Seç</button>
+              <button type="button" class="btn-remove" id="removeCoverBtn" style="display:none;" onclick="clearCover()">Kaldır</button>
+              <span class="file-meta" id="coverMeta">Önizleme için seçilebilir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="contactInput">İletişim / E-posta veya Sosyal Bağlantı</label>
+            <input id="contactInput" type="text" placeholder="ör. sanatci@eposta.com veya @sanatciadi" />
+          </div>
+          <div class="field">
+            <label for="platformUrlInput">Spotify / YouTube Music Bağlantısı (İsteğe Bağlı)</label>
+            <input id="platformUrlInput" type="url" placeholder="https://open.spotify.com/..." oninput="updatePreview()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="lyricsInput">Şarkı Sözleri (Enstrümantalse Belirt)</label>
+          <textarea id="lyricsInput" placeholder="Şarkı sözlerini buraya yazabilir veya enstrümantal notu düşebilirsin..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="stageInput">Sahne Geçmişi & Parça Notu</label>
+          <textarea id="stageInput" placeholder="İzmir sahneleri, yayın notu veya Stüdyo Kültürpark beklentisi..."></textarea>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn btn-accent">Başvuruyu Gönder</button>
+        </div>
+      </form>
+
+      <aside class="preview-col">
+        <div class="card">
+          <h2 class="card-title">Canlı Kart Önizleme</h2>
+          <p class="card-desc">Dinleme ekranındaki parça kartı görünümünün taslağı.</p>
+
+          <div class="preview-box" id="coverPreviewBox">
+            Kapak görseli seçersen veya dosya adı girersen burada önizlenir.
+          </div>
+
+          <h3 class="preview-title" id="prevTitle">Şarkı Adı</h3>
+          <div class="preview-artist" id="prevArtist">Sanatçı</div>
+          <div class="preview-pill" id="prevMeta">Kuşak: 08:00–11:00 · Sabah (Alternatif) · Ses: —</div>
+
+          <h3 class="card-title" style="font-size:15px; margin-bottom:8px;">Başvurularım & Durumu</h3>
+          <div class="info-box">
+            <strong>Bilgilendirme:</strong> Burada yalnızca bu cihaz/oturumda gönderdiğin başvuruları görürsün. Başvuru durumun ve değerlendirme sonucu <strong>e-posta ile</strong> ayrıca bilgilendirilir.
+          </div>
+          <div class="submitted-list" id="submittedList">
+            Henüz gönderilmiş başvurun yok.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Güncellendi</div>
+
+  <script>
+    const SHARED_KEY = "iztrack_hub_v1";
+    const MY_SUBS_KEY = "iztrack_my_submissions_v1";
+
+    let coverObjectUrl = "";
+    let mp3ObjectUrl = "";
+    let mp3DurationText = "";
+    let hasUploadedCover = false;
+
+    function readMySubmissions() {
+      try {
+        const raw = localStorage.getItem(MY_SUBS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMySubmissions(list) {
+      try {
+        localStorage.setItem(MY_SUBS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function readHub() {
+      try {
+        const raw = localStorage.getItem(SHARED_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeHub(patch) {
+      const current = readHub();
+      localStorage.setItem(SHARED_KEY, JSON.stringify({ ...current, ...patch }));
+    }
+
+    let mySubmissions = readMySubmissions();
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.innerText = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function renderMySubmissions() {
+      const list = document.getElementById("submittedList");
+      if (!mySubmissions.length) {
+        list.innerHTML = "Henüz gönderilmiş başvurun yok.";
+        return;
+      }
+      const hub = readHub();
+      const decisions = hub.submissionDecisions || {};
+
+      list.innerHTML = mySubmissions
+        .map((item) => {
+          const decision = decisions[item.id];
+          const statusText = decision
+            ? `${decision.note} · E-posta bilgilendirmesi gönderildi`
+            : "Stüdyo Kültürpark değerlendirmesinde · Durum e-posta ile bildirilir";
+          return `<div class="submitted-item"><strong>${item.track}</strong> — ${item.artist}<br><span style="color:var(--muted); font-size:11.5px;">${item.slot} · ${statusText}</span></div>`;
+        })
+        .join("");
+    }
+
+    function renderCoverBox() {
+      const box = document.getElementById("coverPreviewBox");
+      const typedName = document.getElementById("coverFileName").value.trim();
+
+      if (hasUploadedCover && coverObjectUrl) {
+        box.innerHTML = `<img src="${coverObjectUrl}" alt="Seçilen kapak" />`;
+        return;
+      }
+
+      if (typedName) {
+        box.innerHTML = `<img src="${typedName}" alt="Kapak önizleme" onerror="this.remove(); document.getElementById('coverPreviewBox').innerText='Kapak dosyası: ${typedName.replace(/'/g, '')}';" />`;
+        return;
+      }
+
+      box.innerText = "Kapak görseli seçersen veya dosya adı girersen burada önizlenir.";
+    }
+
+    function handleCoverChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (coverObjectUrl) {
+        URL.revokeObjectURL(coverObjectUrl);
+      }
+      coverObjectUrl = URL.createObjectURL(file);
+      hasUploadedCover = true;
+      document.getElementById("coverFileName").value = file.name;
+      document.getElementById("coverMeta").innerText = file.name;
+      document.getElementById("removeCoverBtn").style.display = "inline-block";
+      renderCoverBox();
+      showToast("Kapak görseli eklendi.");
+    }
+
+    function handleCoverNameInput() {
+      const val = document.getElementById("coverFileName").value.trim();
+      if (!val && !hasUploadedCover) {
+        document.getElementById("removeCoverBtn").style.display = "none";
+      } else if (val) {
+        document.getElementById("removeCoverBtn").style.display = "inline-block";
+      }
+      renderCoverBox();
+    }
+
+    function clearCover() {
+      if (coverObjectUrl) {
+        URL.revokeObjectURL(coverObjectUrl);
+        coverObjectUrl = "";
+      }
+      hasUploadedCover = false;
+      document.getElementById("coverInput").value = "";
+      document.getElementById("coverFileName").value = "";
+      document.getElementById("coverMeta").innerText = "Önizleme için seçilebilir";
+      document.getElementById("removeCoverBtn").style.display = "none";
+      renderCoverBox();
+      showToast("Kapak görseli kaldırıldı.");
+    }
+
+    function handleMp3Change(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (mp3ObjectUrl) {
+        URL.revokeObjectURL(mp3ObjectUrl);
+      }
+      mp3ObjectUrl = URL.createObjectURL(file);
+      document.getElementById("mp3FileName").value = file.name;
+      document.getElementById("removeMp3Btn").style.display = "inline-block";
+      mp3DurationText = "Süre okunuyor...";
+      document.getElementById("mp3Meta").innerText = `${file.name} · ${mp3DurationText}`;
+
+      const tempAudio = new Audio(mp3ObjectUrl);
+      tempAudio.addEventListener("loadedmetadata", () => {
+        if (tempAudio.duration && isFinite(tempAudio.duration)) {
+          const mins = Math.floor(tempAudio.duration / 60);
+          const secs = Math.floor(tempAudio.duration % 60);
+          mp3DurationText = `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+        } else {
+          mp3DurationText = "MP3 hazır";
+        }
+        document.getElementById("mp3Meta").innerText = `${file.name} · ${mp3DurationText}`;
+        updatePreview();
+      });
+      tempAudio.addEventListener("error", () => {
+        mp3DurationText = "MP3 seçildi";
+        document.getElementById("mp3Meta").innerText = `${file.name} · ${mp3DurationText}`;
+        updatePreview();
+      });
+
+      updatePreview();
+      showToast("MP3 dosyası eklendi.");
+    }
+
+    function clearMp3() {
+      if (mp3ObjectUrl) {
+        URL.revokeObjectURL(mp3ObjectUrl);
+        mp3ObjectUrl = "";
+      }
+      mp3DurationText = "";
+      document.getElementById("mp3Input").value = "";
+      document.getElementById("mp3FileName").value = "";
+      document.getElementById("mp3Meta").innerText = "Süre bilgisi bekleniyor";
+      document.getElementById("removeMp3Btn").style.display = "none";
+      updatePreview();
+      showToast("MP3 dosyası kaldırıldı.");
+    }
+
+    function updatePreview() {
+      const artist = document.getElementById("artistName").value.trim();
+      const track = document.getElementById("trackName").value.trim();
+      const genre = document.getElementById("genreInput").value.trim();
+      const slot = document.getElementById("slotSelect").value;
+      const mp3Name = document.getElementById("mp3FileName").value.trim();
+
+      document.getElementById("prevTitle").innerText = track || "Şarkı Adı";
+      document.getElementById("prevArtist").innerText =
+        artist && genre ? `${artist} · ${genre}` : artist || genre || "Sanatçı";
+
+      const soundInfo = mp3Name
+        ? (mp3DurationText ? `${mp3Name} (${mp3DurationText})` : mp3Name)
+        : "—";
+
+      document.getElementById("prevMeta").innerText = `Kuşak: ${slot} · Ses: ${soundInfo}`;
+
+      if (document.getElementById("coverFileName").value.trim() || hasUploadedCover) {
+        document.getElementById("removeCoverBtn").style.display = "inline-block";
+      }
+    }
+
+    function submitApplication(e) {
+      e.preventDefault();
+      const artist = document.getElementById("artistName").value.trim();
+      const track = document.getElementById("trackName").value.trim();
+      const genre = document.getElementById("genreInput").value.trim();
+      const slot = document.getElementById("slotSelect").value;
+      const contact = document.getElementById("contactInput").value.trim() || "@sanatci";
+      const platformUrl = document.getElementById("platformUrlInput").value.trim();
+      const file = document.getElementById("mp3FileName").value.trim() || "sarki1.mp3";
+      const cover = document.getElementById("coverFileName").value.trim() || "kapak1.jpg";
+      const stageNote = document.getElementById("stageInput").value.trim() || "Stüdyo Kültürpark kayıt talebi";
+
+      const id = Date.now();
+      const fullArtist = genre ? `${artist} · ${genre}` : artist;
+      const targetShift = slot.startsWith("12:00") ? 1 : (slot.startsWith("17:30") ? 2 : 0);
+
+      const personalEntry = { id, artist: fullArtist, track, slot };
+      mySubmissions.unshift(personalEntry);
+      saveMySubmissions(mySubmissions);
+
+      const hub = readHub();
+      const adminSubmissions = Array.isArray(hub.adminSubmissions) ? hub.adminSubmissions : [];
+      adminSubmissions.unshift({
+        id,
+        title: track,
+        artist: fullArtist,
+        studio: "Stüdyo Kültürpark Başvurusu",
+        contact,
+        platformUrl,
+        file,
+        cover,
+        stageNote,
+        targetShift
+      });
+      writeHub({ adminSubmissions });
+
+      renderMySubmissions();
+      showToast("Başvurun kaydedildi.");
+    }
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === SHARED_KEY) renderMySubmissions();
+    });
+
+    updatePreview();
+    renderMySubmissions();
+  </script>
+</body>
+</html>
